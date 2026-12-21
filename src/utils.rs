@@ -46,6 +46,15 @@ pub fn convert_to_matrix(input: &[String]) -> Vec<Vec<char>> {
     input.iter().map(|line| line.chars().collect()).collect()
 }
 
+pub fn print_matrix(map: &Vec<Vec<char>>) {
+    for row in map {
+        for &ch in row {
+            print!("{}", ch);
+        }
+        println!();
+    }
+}
+
 pub fn print_grid_header() {
     println!("+---------------------------------------------------+");
     println!("| Day  | Part                         | Duration    |");

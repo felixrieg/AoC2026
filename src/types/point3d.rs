@@ -5,6 +5,7 @@ pub struct Point3D {
     pub z: isize,
 }
 
+#[allow(unused)]
 impl Point3D {
     pub fn new(x: isize, y: isize, z: isize) -> Self {
         Point3D { x, y, z }
@@ -35,12 +36,12 @@ pub struct Point2D {
     pub y: isize,
 }
 
+#[allow(unused)]
 impl Point2D {
     pub fn new(x: isize, y: isize) -> Self {
         Point2D { x, y }
     }
 
-    #[allow(unused)]
     pub fn distance_to(&self, other: &Point2D) -> f64 {
         let dx = (self.x - other.x) as f64;
         let dy = (self.y - other.y) as f64;

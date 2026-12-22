@@ -52,6 +52,7 @@ mod tests {
     #[ignore]
     fn example_part_2() {
         let input = utils::read_lines(DAY, true);
+        
         let result = solve_part2(&input);
         assert_eq!(result, 0);
     }

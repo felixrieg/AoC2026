@@ -69,27 +69,24 @@ pub fn print_grid(
     time2: time::Duration,
 ) {
     println!(
-        "|  {:<2}  | Part 1: {:<20} |  {:>3}.{:03} ms |",
+        "|  {:<2}  | Part 1: {:<20} | {:>8.3} ms |",
         day,
         solution1,
-        time1.subsec_millis(),
-        time1.subsec_micros() % 1000
+        time1.as_secs_f64() * 1000.0
     );
     println!("|------+--------------------------------------------|");
     println!(
-        "|      | Part 2: {:<20} |  {:>3}.{:03} ms |",
+        "|      | Part 2: {:<20} | {:>8.3} ms |",
         solution2,
-        time2.subsec_millis(),
-        time2.subsec_micros() % 1000
+        time2.as_secs_f64() * 1000.0
     );
     println!("+---------------------------------------------------+");
 }
 
 pub fn print_time(time: time::Duration) {
     println!(
-        "|      |                              | {:>4}.{:03} ms |",
-        time.subsec_millis(),
-        time.subsec_micros() % 1000
+        "|      |                              | {:>8.3} ms |",
+        time.as_secs_f64() * 1000.0
     );
     println!("+---------------------------------------------------+");
 }

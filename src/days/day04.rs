@@ -19,74 +19,38 @@ pub fn solve() {
 }
 
 fn solve_part1(input: &[String]) -> usize {
-    input.into_iter().map(|row| find_smallest_code(row)).sum()
+    input.into_iter().map(|row| find_smallest_code_for(row)).sum()
 }
 
 fn solve_part2(input: &[String]) -> usize {
-    0
+    let combined_input: String = input.join("");
+    find_smallest_code_for(&combined_input)
 }
 
-
-fn find_smallest_code(barcode: &str) -> usize {
-    let mut codes = vec![];
-
-    for i in 0 .. barcode.len() {
-
-        if barcode.chars().nth(i) != Some('?') {
-            add_to_codes(&mut codes, vec![barcode.chars().nth(i).unwrap()]);
-        } else {
-            add_to_codes(&mut codes, vec!['r', 'g', 'b', 'o', 'y', 'v']);
-        }
-        
-
-        if codes.iter().any(|code| is_code_valid_for(code, barcode)) {
-            return i + 1;
-        }
-
-    }
-
-
-    0
-}
-
-fn add_to_codes(codes: &mut Vec<String>, ch: Vec<char>) {
-    if codes.len() == 0 {
-        codes.append(&mut ch.iter().map(|c| c.to_string()).collect());
-        return;
-    }
-    for _ in 0..codes.len() {
-        
-        if let Some(code) = codes.pop() {
-            for &c in &ch {
-                let mut new_code = code.clone();
-                new_code.push(c);
-                codes.insert(0, new_code);
+fn find_smallest_code_for(barcode: &str) -> usize {
+    let bytes = barcode.as_bytes();
+    let mut template = vec![0u8; bytes.len()];
+    'outer: for length in 1..=bytes.len() {
+        template[..length].fill(b'?');
+        let mut slot = 0;
+        for &b in bytes {
+            if b != b'?' {
+                let t = &mut template[slot];
+                if *t == b'?' {
+                    *t = b;
+                } else if *t != b {
+                    continue 'outer;
+                }
+            }
+            slot += 1;
+            if slot == length {
+                slot = 0;
             }
         }
-
+        return length;
     }
+    0
 }
-
-fn is_code_valid_for(code: &str, barcode: &str) -> bool {
-    if code.is_empty() || barcode.is_empty() {
-        return false;
-    }
-
-    assert!(!code.contains("?"));
-
-    for i in 0..barcode.len() {
-
-        if barcode.chars().nth(i) == Some('?') {
-            continue;
-        }
-
-        if barcode.chars().nth(i) != code.chars().nth(i % code.len()) {
-            return false;
-        }
-    }
-    true
-}
-
 
 #[cfg(test)]
 mod tests {
@@ -115,7 +79,7 @@ mod tests {
     fn example_part_2() {
         let input = utils::read_lines(DAY, true);
         let result = solve_part2(&input);
-        assert_eq!(result, 0);
+        assert_eq!(result, 16);
     }
 
     #[test]
@@ -124,6 +88,6 @@ mod tests {
         let input = utils::read_lines(DAY, false);
 
         let part2 = solve_part2(&input);
-        assert_eq!(part2, 0);
+        assert_eq!(part2, 1755);
     }
 }
